@@ -1,0 +1,168 @@
+```html
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>مشاهده آگهی</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Tahoma, Arial, sans-serif;
+            background: #f4f4f4;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .box {
+            background: white;
+            width: 90%;
+            max-width: 400px;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            font-size: 20px;
+            text-align: center;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            font-size: 17px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #0088cc;
+            color: white;
+        }
+
+        .error {
+            color: red;
+            margin-top: 15px;
+            display: none;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+
+        <h2>🔐 مشاهده آگهی</h2>
+
+        <p>
+            برای مشاهده آگهی رمز را وارد کنید
+        </p>
+
+        <input
+            type="number"
+            id="password"
+            placeholder="رمز آگهی"
+        >
+
+        <button onclick="openAd()">
+            🔗 مشاهده آگهی
+        </button>
+
+        <div id="error" class="error">
+            ❌ رمز وارد شده صحیح نیست
+        </div>
+
+    </div>
+
+
+    <script>
+
+        function openAd() {
+
+            const params = new URLSearchParams(
+                window.location.search
+            );
+
+            const password = params.get("p");
+
+            const encodedUrl = params.get("u");
+
+            const enteredPassword =
+                document.getElementById("password").value;
+
+
+            if (enteredPassword === password) {
+
+                try {
+
+                    const url = decodeURIComponent(
+                        atob(encodedUrl)
+                    );
+
+                    window.location.href = url;
+
+                }
+
+                catch (error) {
+
+                    document.getElementById("error").innerText =
+                        "❌ خطا در باز کردن آگهی";
+
+                    document.getElementById("error").style.display =
+                        "block";
+
+                }
+
+            }
+
+            else {
+
+                document.getElementById("error").style.display =
+                    "block";
+
+            }
+
+        }
+
+
+        document.getElementById("password")
+            .addEventListener("keypress", function(event) {
+
+                if (event.key === "Enter") {
+
+                    openAd();
+
+                }
+
+            });
+
+    </script>
+
+</body>
+</html>
+```
